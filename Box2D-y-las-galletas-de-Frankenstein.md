@@ -32,7 +32,7 @@ Ya que vamos a jugar a Frankenstein, hagámoslo a lo grande. Vamos a darle a nue
 Un mundo es un lugar donde hay cuerpos y donde pasan cosas. Cuando creemos cuerpos, los crearemos dentro de nuestro mundo, y cuando pidamos al mundo que avance en el tiempo, nuestros cuerpos se moverán.
 > Y cuando digo cuerpo no quiero decir sólo una persona o un mamut, quiero decir también una pelota, una caja, una pared o una estrella deforme con los pinchos amorfos. :stuck_out_tongue:
 
-##### Inicialización (Y se hizo el mundo...)
+##### Inicializar el mundo
 
 Nuestro mundo va a querer saber dos cosas:
 
@@ -57,6 +57,56 @@ World mundo;
 //Y dentro del constructor:
 mundo = new World(new Vector2(0,-10),true);
 ```
+> Yo lo tengo hecho de la segunda manera, pero probablemente la primera hace pensar menos al ordenador. Ni idea. :sweat_smile: :joy:
 
 ##### Hacer avanzar el mundo
-Si queremos que pase algo, lo que va a tener que pasar es el tiempo. Para hacer que el tiempo pase en nuestro mundo llamaremos al método `mundo.step()`
+Si queremos que pase algo, lo que va a tener que pasar es el tiempo. Para hacer que el tiempo pase en nuestro mundo llamaremos al método `step()`, dentro del método `render()` que tiene nuestra pantalla:
+```java
+mundo.step(1/45f,6,2); //valores recomendados (1/45f o 1/300f)
+```
+El primer argumento es la cantidad de tiempo a simular, y los otros dos cosas sobre iteraciones que nos dan bastante igual (algo sobre cuánto poder de computación va a gastar, supongo).
+
+Esta manera sencilla de hacer avanzar el mundo funciona, pero no va a ser muy fiel a la realidad. A poco que queramos un sistema realista tendremos que usar el método _"avanzado"_, que añadiré al final para no volverte loco con tanta información. Si tienes curiosidad o lo necesitas puedes saltar al final. Te dejo. :joy:
+
+### Cómo cocinar un cuerpo para un juego.
+
+Los cuerpos de **Box2D** son como un monstruo de Frankenstein, y se hacen igual: Cogemos un cacho de carne y un molde de galletas. Recortamos. Cogemos otro cacho de carne y otro molde de galletas. Recortamos. Y vamos pegando los cachos.
+> Taraaaaaaaaaaa :sunglasses:
+
+Al final tenemos una cosa hecha de muchos cachos de materiales distintos, todos pegados entre ellos.
+
+Pero vayamos paso a paso.
+
+#### Cómo va a ser el cuerpo?
+
+Para poder hacer un cuerpo primero tenemos que decidir qué tipo de cuerpo va a ser, y dónde vamos a poner la chincheta que nos dirá dónde está y nos permitirá moverlo.
+
+Tenemos tres tipos de cuerpos: dinámico, cinemático, y estático.
+
+##### 1. Dinámico:
+Los cuerpos dinámicos (`BodyType.DynamicBody`) se pueden mover, y otros cuerpos pueden empujarlos. Aquí entran pelotas, personas, mamuts, bicicletas, ... casi todo, en realidad.
+
+##### 2. Cinemático:
+Los cuerpos cinemáticos (`BodyType.KinematicBody`) se pueden mover, pero no les puede empujar nadie. Aquí entran las plataformas que se mueven y cosas así. Cualquier parte del escenario que se mueva probablemente será cinemática.
+
+##### 3. Estático
+Los cuerpos estáticos son todo lo que no se puede mover: el escenario y tal. Todos los cuerpos serán estáticos si no decimos nada, así que para los otros dos tipos de cuerpos hay que avisar.
+---
+Para pedir todas estas cosas (el tipo y la posición de la chincheta), hay que crear lo que ellos llaman la _definición del cuerpo_ (`BodyDef`). 
+> Nos lo podemos tomar como la carta de solicitud que hay que enviar al ministerio de asuntos Frankenstein para que nos dejen hacer el cuerpo.
+
+Veamos cómo se pide:
+```java
+/** En declaración de variables **/
+BodyDef solicitud;
+/** en el constructor de la pantalla **/
+solicitud = new BodyDef(); //empiezo la carta al señor ministro feo
+solicitud.type = BodyType.DynamicBody; //aviso a las autoridades de que quiero que se mueva
+solicitud.position.set(1,2); //apunto en la carta dónde voy a querer poner la chincheta
+```
+
+Y una vez tenemos la solicitud preparada, la enviamos al ministerio y nos dan el permiso para hacer el cuerpo:
+```java
+//crea un cuerpo que voy a llamar frankie, acorde con la solicitud que he escrito:
+frankie = mundo.createBody(solicitud); 
+```
