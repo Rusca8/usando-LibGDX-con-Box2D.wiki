@@ -89,9 +89,11 @@ Los cuerpos dinámicos (`BodyType.DynamicBody`) se pueden mover, y otros cuerpos
 ##### 2. Cinemático:
 Los cuerpos cinemáticos (`BodyType.KinematicBody`) se pueden mover, pero no les puede empujar nadie. Aquí entran las plataformas que se mueven y cosas así. Cualquier parte del escenario que se mueva probablemente será cinemática.
 
-##### 3. Estático
+##### 3. Estático:
 Los cuerpos estáticos son todo lo que no se puede mover: el escenario y tal. Todos los cuerpos serán estáticos si no decimos nada, así que para los otros dos tipos de cuerpos hay que avisar.
----
+
+----
+
 Para pedir todas estas cosas (el tipo y la posición de la chincheta), hay que crear lo que ellos llaman la _definición del cuerpo_ (`BodyDef`). 
 > Nos lo podemos tomar como la carta de solicitud que hay que enviar al ministerio de asuntos Frankenstein para que nos dejen hacer el cuerpo.
 
