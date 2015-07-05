@@ -110,5 +110,28 @@ solicitud.position.set(1,2); //apunto en la carta dónde voy a querer poner la c
 Y una vez tenemos la solicitud preparada, la enviamos al ministerio y nos dan el permiso para hacer el cuerpo:
 ```java
 //crea un cuerpo que voy a llamar frankie, acorde con la solicitud que he escrito:
-frankie = mundo.createBody(solicitud); 
+frankie = mundo.createBody(solicitud);
 ```
+> Nota: Sí, hay que declararlo antes arriba. Lo dejo para vosotros. :stuck_out_tongue: 
+
+#### Qué moldes voy a necesitar?
+Ahora que ya tenemos el cuerpo registrado en la oficina de patentes :joy:, vamos a elegir unos cuantos moldes (`Shape`) para poder recortar de la masa las formas que nos apetezcan.
+
+##### Círculos
+Un círculo es un molde para hacer una pelota. Qué listo soy. :grin:
+
+Los círculos se hacen así:
+```java
+molde_redondo = new CircleShape(); //hago un nuevo molde redondo.
+molde_redondo.setRadius(0.3f); //elijo la medida del molde redondo.
+```
+Lo que sea. Box2D trabaja con las medidas en metros, creo, así que 0.3f debería equivaler a 30cm.
+
+> Como puedo cambiar el radio sobre la marcha, si quiero hacer varias galletas de medidas distintas puedo recortar la primera, hacer `setRadius()`, recortar la segunda, hacer `setRadius()`, ...
+
+##### Cajas
+WIP
+##### Cadenas
+WIP
+
+#### Galletas para frankie
