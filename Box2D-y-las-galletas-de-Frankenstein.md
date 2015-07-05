@@ -52,6 +52,6 @@ O, si nos va más inicializar las cosas en el constructor:
 //junto con las declaraciones de variables:
 World mundo;
 
-//Y dentro del constructor
+//Y dentro del constructor:
 mundo = new World(new Vector2(0,-10),true);
 ```
