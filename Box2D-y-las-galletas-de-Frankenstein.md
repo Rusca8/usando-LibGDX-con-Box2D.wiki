@@ -39,5 +39,19 @@ Nuestro mundo va a querer saber dos cosas:
 
 La primera es un vector en 2D (`Vector2`), que en la tierra valdría `(0,-10)`, pero que vaya, lo que te apetezca.
 
-La segunda es un boleano (cierto/falso), y que en general es algo bueno, así que si no tienes un buen motivo para ponerlo `false`, mejor que lo pongas `true`.
+La segunda es un boleano (`boolean`), y en general es algo bueno, así que si no tienes un buen motivo para ponerlo `false`, mejor que lo pongas `true`.
 > las cosas quieren dormir, tío...  :information_desk_person:
+
+Cómo le decimos al mundo las dos cosas que quiere saber? Pues en su inicialización, dentro del archivo de la pantalla (`Pantalla.java`, o lo que sea):
+
+```java
+World mundo = new World(new Vector2(0,-10),true); //A colocar junto a las declaraciones de variables y eso
+```
+O, si nos va más inicializar las cosas en el constructor:
+```java
+//junto con las declaraciones de variables:
+World mundo;
+
+//Y dentro del constructor
+mundo = new World(new Vector2(0,-10),true);
+```
