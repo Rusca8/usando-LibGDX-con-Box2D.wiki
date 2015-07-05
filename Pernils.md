@@ -1,3 +1,0 @@
-Holas, empiezo una wiki aquí en GitHub para contaros lo que he ido aprendiendo estos días respecto Box2D en LibGDX, que a botepronto puede parecer complicadillo, pero si lo miras bien se entiende fácil.
-
-Con un poco de suerte esto ayudará a los que vayáis más perdidos con toda esa documentación en inglés a veces un poco liosa. Empecemos! :blush:
