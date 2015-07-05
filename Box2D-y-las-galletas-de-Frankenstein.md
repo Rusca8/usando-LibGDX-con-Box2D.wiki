@@ -1,4 +1,4 @@
-# Box2D: El laboratorio de Frankenstein del monstruo de las galletas
+## Box2D: El laboratorio de Frankenstein del monstruo de las galletas
 ### Qué es esto de Box2D?
 **Box2D** es un motor de física para nuestro proyecto de **libGDX**. Qué significa esto? Que tú le das los objetos de tu juego, y él ya se las apañará para mirar si chocan o rebotan o _toman el té_.
 
