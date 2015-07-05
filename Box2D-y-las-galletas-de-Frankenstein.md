@@ -79,17 +79,17 @@ Pero vayamos paso a paso.
 
 #### Cómo va a ser el cuerpo?
 
-Para poder hacer un cuerpo primero tenemos que decidir qué tipo de cuerpo va a ser, y dónde vamos a poner la chincheta que nos dirá dónde está y nos permitirá moverlo.
+Para poder hacer un cuerpo primero tenemos que decidir qué tipo de cuerpo va a ser, y dónde vamos a poner la chincheta :pushpin: que nos dirá dónde está y nos permitirá moverlo.
 
 Tenemos tres tipos de cuerpos: dinámico, cinemático, y estático.
 
-##### 1. Dinámico:
+##### 1. Dinámico: :runner::point_left: 
 Los cuerpos dinámicos (`BodyType.DynamicBody`) se pueden mover, y otros cuerpos pueden empujarlos. Aquí entran pelotas, personas, mamuts, bicicletas, ... casi todo, en realidad.
 
-##### 2. Cinemático:
+##### 2. Cinemático: :runner::dash:
 Los cuerpos cinemáticos (`BodyType.KinematicBody`) se pueden mover, pero no les puede empujar nadie. Aquí entran las plataformas que se mueven y cosas así. Cualquier parte del escenario que se mueva probablemente será cinemática.
 
-##### 3. Estático:
+##### 3. Estático: :bamboo: 
 Los cuerpos estáticos son todo lo que no se puede mover: el escenario y tal. Todos los cuerpos serán estáticos si no decimos nada, así que para los otros dos tipos de cuerpos hay que avisar.
 
 ----
