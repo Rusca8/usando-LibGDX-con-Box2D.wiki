@@ -6,4 +6,4 @@ Con un poco de suerte esto ayudará a los que vayáis más perdidos con toda esa
 
 * [Intro (Little guitar, please...)](https://github.com/Rusca8/usando-LibGDX-con-Box2D/wiki/Intro-(Little-guitar,-please...))
 
-* [Box2D: el laboratorio Frankenstein del monstruo de las galletas.](https://github.com/Rusca8/usando-LibGDX-con-Box2D/wiki/Box2D:-el-laboratorio-Frankenstein-del-monstruo-de-las-galletas.)
+* [Box2D y las galletas de Frankenstein](https://github.com/Rusca8/usando-LibGDX-con-Box2D/wiki/Box2D-y-las-galletas-de-Frankenstein)
