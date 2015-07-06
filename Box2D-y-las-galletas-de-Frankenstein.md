@@ -106,9 +106,9 @@ Aquí entran las plataformas que se mueven y otras cosas así. Cualquier parte d
 
 ##### 3. Estático: :bamboo: 
 Los cuerpos estáticos son todo lo que no se puede mover: el **escenario**, vaya. 
-> Todos los cuerpos serán estáticos si no decimos nada, así que para los otros dos tipos de cuerpos hay que avisar.
+> Nota: Todos los cuerpos serán estáticos si no decimos nada, así que para los otros dos tipos de cuerpos hay que avisar.
 
-
+##### Hacer la solicitud
 Como dejar que todo el mundo haga monstruos de Frankenstein sería peligroso, las chinchetas las guarda el gobierno, y habrá que pedirlas enviando una carta de solicitud al ministro **feo** de _asuntos Frankensteiniosos_.
 
 En la solicitud (`BodyDef`), apuntaremos dónde queremos hacer el monstruo, y de qué tipo va a ser.
@@ -123,27 +123,36 @@ solicitud.type = BodyType.DynamicBody; //aviso a las autoridades de que querré 
 solicitud.position.set(1,2); //apunto en la carta dónde voy a querer poner la chincheta
 ```
 
-Y una vez tenemos la solicitud preparada, la enviamos al ministerio y nos dan el permiso para hacer el cuerpo:
+Y una vez tenemos la solicitud preparada, la enviamos al ministerio. Entonces viene el señor ministro **feo** y pone la chincheta.
+> :neckbeard:  <( Señor, aquí tiene su chincheta, puede empezar su monstruo dinámico.)
+
+
+La solicitud se envia así:
 ```java
 //esto crea un cuerpo que voy a llamar frankie, acorde con la solicitud que he escrito:
 frankie = mundo.createBody(solicitud);
 ```
-> Nota: Sí, hay que declararlo antes arriba, con las variables: `Body frankie;`
+> Nota: Sí, hay que declarar antes el cuerpo. Arriba, con las variables: `Body frankie;`
+
+Ahora ya podemos empezar a construir :smile:
 
 #### Qué moldes voy a necesitar?
-Ahora que ya tenemos el cuerpo registrado en la oficina de patentes :joy:, vamos a elegir unos cuantos moldes (`Shape`) para poder recortar de la masa las formas que nos apetezcan.
+Ahora que ya tenemos el cuerpo registrado en la oficina de patentes :joy:, y la chincheta en su sitio, vamos a elegir unos cuantos moldes (`Shape`) para poder recortar de la masa las formas que nos apetezcan. 
+> Será como hacer galletas. Galletas de Frankenstein. :scream:
 
 ##### Círculos
-Un círculo es un molde para hacer una pelota. Qué listo soy. :grin:
+Un círculo es un molde para hacer una pelota. Qué listo soy. :grin: :joy:
 
 Los círculos se hacen así:
 ```java
 molde_redondo = new CircleShape(); //hago un nuevo molde redondo.
 molde_redondo.setRadius(0.3f); //elijo la medida del molde redondo.
 ```
-Lo que sea. Box2D trabaja con las medidas en metros, creo, así que 0.3f debería equivaler a 30cm.
-
+**Box2D** trabaja con las medidas en **metros**, así que 0.3f debería equivaler a 30cm.
 > Como puedo cambiar el radio sobre la marcha, si quiero hacer varias galletas de medidas distintas puedo recortar la primera, hacer `setRadius()`, recortar la segunda, hacer `setRadius()`, ...
+
+Esto de las medidas es **importante**, porque no es lo mismo ver caer una bola de hierro de 300 metros desde 10.000 metros de altitud que ver caer una bola de hierro de 30 centímetros desde 10 metros de altitud.
+> Con la misma gravedad, si miramos un paisaje mucho más grande, parecerá que todo se mueve más lento, porque las cosas acceleran igual de rápido, pero tienen más cacho a recorrer.
 
 ##### Cajas
 WIP
