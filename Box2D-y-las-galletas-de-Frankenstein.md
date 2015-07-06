@@ -117,7 +117,7 @@ Veamos cómo se pide:
 ```java
 /** En declaración de variables **/
 BodyDef solicitud;
-/** en el constructor de la pantalla **/
+/** en el constructor o donde quieras **/
 solicitud = new BodyDef(); //empiezo la carta al señor ministro feo
 solicitud.type = BodyType.DynamicBody; //aviso a las autoridades de que querré que el monstruo se mueva
 solicitud.position.set(1,2); //apunto en la carta dónde voy a querer poner la chincheta
@@ -145,6 +145,9 @@ Un círculo es un molde para hacer una pelota. Qué listo soy. :grin: :joy:
 
 Los círculos se hacen así:
 ```java
+/**En declaración de variables**/
+CircleShape molde_redondo;
+/**en el constructor, o donde quieras**/
 molde_redondo = new CircleShape(); //hago un nuevo molde redondo.
 molde_redondo.setRadius(0.3f); //elijo la medida del molde redondo.
 ```
@@ -155,8 +158,47 @@ Esto de las medidas es **importante**, porque no es lo mismo ver caer una bola d
 > Con la misma gravedad, si miramos un paisaje mucho más grande, parecerá que todo se mueve más lento, porque las cosas acceleran igual de rápido, pero tienen más cacho a recorrer.
 
 ##### Cajas
-WIP
+Para hacer cajas usaremos un molde que hace polígonos (`PolygonShape`), pidiéndole que haga un rectángulo.
+
+Aquí va:
+```java
+/** declaración, arriba **/
+PolygonShape molde_caja;
+/** donde sea **/
+molde_caja = new PolygonShape(); //hago un nuevo molde poligonal
+molde_caja.setAsBox(0.5f,0.2f); //Pido una caja: los números son la mitad del ancho y la mitad del alto
+```
+Si quisiéramos la caja torcida, podemos añadir el centro (`Vector2`) y el ángulo cuando pedimos `.setAsBox()`. Tal que así:
+```java
+molde_caja.setAsBox(0.5f,0.2f,new Vector2(1,2),3.14f); //creo que el ángulo va en radianes, pero no lo he probado
+```
+
+Si en lugar de una caja queremos un **polígono amorfo chungo**, podemos pasarle una lista de vértices, en plan x1,y1,x2,y2,x3,y3, cambiando `setAsBox()` por `set()`. De este plan:
+```java
+molde_chungo.set(new float[]{0,0,5,0,6,2,4,6,1,0}); //vértices en (0,0) (5,0) (6,2) (4,6) y (1,0)
+```
+
+Ah, pero, qué pasa si yo quiero un recinto cerrado? Qué pasa si quiero estar **dentro** de mi polígono chungo?
+
+Entonces, amigo mío, necesitas una cadena. 
+
 ##### Cadenas
-WIP
+Las cadenas (`ChainShape`) son una serie de línias enganchadas entre ellas. Sirven para hacer recipientes, y todo lo que sea que quieras hacer que no esté relleno por ningún lado.
+
+Si queremos hacer un recinto cerrado, haremos la cadena y le peidremos que haga un bucle, así:
+```java
+/** declarando, arriba **/
+ChainShape molde_hueco;
+/** donde sea **/
+molde_hueco = new ChainShape(); //hago un molde para recortar cadenas
+molde_hueco.createLoop(new float[]{0,0,5,0,6,2,4,6,1,0}); //el polígono chungo de antes, pero hueco.
+```
+
+Si, en cambio, queremos dejar el principio y el final abiertos, cambiamos `createLoop()` _(crear bucle)_ por `createChain()` _(crear cadena)_. Tal que así:
+```java
+//Los vértices (0,0) y (1,0) no estarán enganchados entre ellos.
+molde_cadena.createChain(new float[]{0,0,5,0,6,2,4,6,1,0}); 
+```
+
 
 #### Galletas para frankie
