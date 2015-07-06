@@ -140,7 +140,7 @@ Ahora ya podemos empezar a construir :smile:
 Ahora que ya tenemos el cuerpo registrado en la oficina de patentes :joy:, y la chincheta en su sitio, vamos a elegir unos cuantos moldes (`Shape`) para poder recortar de la masa las formas que nos apetezcan. 
 > Será como hacer galletas. Galletas de Frankenstein. :scream:
 
-##### Círculos :8ball:
+##### Círculos :tennis:
 Un círculo es un molde para hacer una pelota. Qué listo soy. :grin: :joy:
 
 Los círculos se hacen así:
@@ -200,5 +200,47 @@ Si, en cambio, queremos dejar el principio y el final abiertos, cambiamos `creat
 molde_cadena.createChain(new float[]{0,0,5,0,6,2,4,6,1,0}); 
 ```
 
-
 #### Galletas para frankie
+
+Vale, tenemos nuestra chincheta preparada, y hemos comprado los moldes... Vamos a hacer galletas!! :smile: :smile: :smile:
+
+Para hacer galletas seguiremos dos sencillos pasos:
+
+1. Preparar la receta.
+2. Cocinar.
+> Quééééééé fáááááácil es. :grin:
+
+La receta (`FixtureDef`) la escribiremos más o menos como hemos escrito la solicitud al ministro **feo**.
+Qué cosas quiere saber el cocinero?
+
+1. Qué **molde** tengo que usar? :raising_hand:
+2. Cuánto quieres que **pese** la galleta? :raising_hand:
+3. Cuánto quieres que **resbale** la galleta? :raising_hand:
+4. Cuánto quieres que **rebote** la galleta? :raising_hand:
+
+El molde lo elegiremos de entre los que hemos comprado antes, y las otras tres cosas (sobre el tipo de masa que va a llevar la galleta), son valores que generalmente van entre `0f` y `1f`, y que representan la densidad, la fricción y la restitución.
+
+##### Densidad :8ball: \ :balloon:
+La densidad (`density`) es el modo que tenemos de darle un peso a nuestra galleta sin que dependa de si la galleta es grande o pequeña. Una galleta de plomo tendrá una densidad de `1f`, mientras que una galleta globo la tendrá de `0f`.
+
+##### Fricción :runner: \ :runner::dash: \ :runner::dash::dash:
+La fricción (`friction`) será lo que frenará los objetos cuando resbalen con otras cosas, y lo que mantendrá a las cosas quietas si las ponemos sobre una rampa. Una galleta con ganchos de hierro en los zapatos tendrá una fricción de `1f`, mientras que un bloque de hielo tendrá `0f`.
+
+##### Restitución :tennis: :chart_with_upwards_trend:
+La restitución (`restitution`) representa la _rebotosidad_ de las galletas. Una bola de papel mojado tendrá una restitución de `0f`, mientras que la pelota elástica perfecta tendría `1f`. Como las pelotas no son perfectas, un número interesante es `0.6f`.
+
+Además, si queremos que la galleta rebote más fuerte de como la hemos tirado _(porque somos unos pirados macabras o algo)_ podemos poner números mayores que `1f`, como `1.2f`.
+> No os lo recomiendo para un juego serio, pero para probar qué pasa es gracioso. :grin:
+
+##### Escribiendo la receta
+Las cuatro cosas que pide el cocinero se escriben en la receta tal que así:
+```java
+/** declaración, arriba **/
+FixtureDef receta;
+/** donde sea **/
+receta = new FixtureDef(); //empiezo la receta
+receta.shape = molde_redondo; //apunto con qué molde hay que cortar
+receta.density = 0.5f; //apunto cuánto tiene que pesar
+receta.friction = 0.4f; //apunto cuánto tiene que resbalar (rozar, en realidad)
+receta.restitution = 0.6f; //apunto cuánto tiene que rebotar
+```
