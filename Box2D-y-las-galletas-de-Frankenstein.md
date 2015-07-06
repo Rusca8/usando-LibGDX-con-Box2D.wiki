@@ -4,6 +4,8 @@ Si el monstruo de las galletas tuviera un laboratorio para jugar a hacer monstru
 
 Vale, empecemos por el principio. :joy:
 
+---
+
 ### Qué es esto de Box2D?
 **Box2D** es un motor de física para nuestro proyecto de **libGDX**. Qué significa esto? Que tú le das los objetos de tu juego, y él ya se las apañará para mirar si chocan o rebotan o _toman el té_.
 
@@ -11,6 +13,8 @@ Si tuviéramos que calcular estas cosas nosotros mismos probablemente no tendrí
 
 Ese cacharro se llama **Box2D**. 
 > Gracias, señor que sí supo hacerlo! :smile: :smile: :smile:
+
+---
 
 ### Preparando el laboratorio...
 Nuestro laboratorio antes de poder funcionar va a necesitar un par de cosas. La primera, que le demos a la corriente.
@@ -32,7 +36,7 @@ Ya que vamos a jugar a Frankenstein, hagámoslo a lo grande. Vamos a darle a nue
 Un mundo es un lugar donde hay cuerpos y donde pasan cosas. Cuando creemos cuerpos, los crearemos dentro de nuestro mundo, y cuando pidamos al mundo que avance en el tiempo, nuestros cuerpos se moverán.
 > Y cuando digo cuerpo no quiero decir sólo una persona o un mamut, quiero decir también una pelota, una caja, una pared o una estrella deforme con los pinchos amorfos. :stuck_out_tongue:
 
-##### Inicializar el mundo
+##### Crear un mundo
 
 Nuestro mundo va a querer saber dos cosas:
 
@@ -60,42 +64,54 @@ mundo = new World(new Vector2(0,-10),true);
 > Yo lo tengo hecho de la segunda manera, pero probablemente la primera hace pensar menos al ordenador. Ni idea. :sweat_smile: :joy:
 
 ##### Hacer avanzar el mundo
-Si queremos que pase algo, lo que va a tener que pasar es el tiempo. Para hacer que el tiempo pase en nuestro mundo llamaremos al método `step()`, dentro del método `render()` que tiene nuestra pantalla:
+Nuestro mundo es un mundo caprichoso, y no va a dejar que pase el tiempo a menos que se lo pidamos a propósito. Iremos al método `render()` de nuestra pantalla, y le diremos al mundo: "Avanza!" (`step()`).
 ```java
-mundo.step(1/45f,6,2); //valores recomendados (1/45f o 1/300f)
+mundo.step(1/45f,6,2); //estos números son valores recomendados (1/45f o 1/300f)
 ```
-El primer argumento es la cantidad de tiempo a simular, y los otros dos cosas sobre iteraciones que nos dan bastante igual (algo sobre cuánto poder de computación va a gastar, supongo).
+El primer argumento es la cantidad de tiempo a simular, y los otros dos cosas sobre iteraciones que nos dan bastante igual (algo sobre cuánto poder de computación queremos que gaste, supongo).
 
-Esta manera sencilla de hacer avanzar el mundo funciona, pero no va a ser muy fiel a la realidad. A poco que queramos un sistema realista tendremos que usar el método _"avanzado"_, que añadiré al final para no volverte loco con tanta información. Si tienes curiosidad o lo necesitas puedes saltar al final. Te dejo. :joy:
+Esta manera sencilla de hacer avanzar el mundo funciona, pero no va a ser muy fiel a la realidad. A poco que queramos un sistema realista tendremos que usar el método _"avanzado"_, que añadiré al final para no volverte loco con tanta información. Si tienes curiosidad o lo necesitas puedes saltar allí a mirarlo. Sí, te dejo. :joy:
+
+---
 
 ### Cómo cocinar un cuerpo para un juego.
 
-Los cuerpos de **Box2D** son como un monstruo de Frankenstein, y se hacen igual: Cogemos un cacho de carne y un molde de galletas. Recortamos. Cogemos otro cacho de carne y otro molde de galletas. Recortamos. Y vamos pegando los cachos.
+Los cuerpos de **Box2D** son como un monstruo de Frankenstein, y se hacen igual: Cogemos un cacho de carne y un molde de galletas. Recortamos. Cogemos otro cacho de carne y otro molde de galletas. Recortamos. Y luego vamos pegando los cachos.
 > Taraaaaaaaaaaa :sunglasses:
 
 Al final tenemos una cosa hecha de muchos cachos de materiales distintos, todos pegados entre ellos.
 
-Pero vayamos paso a paso.
+Pero vayamos paso a paso...
 
 #### Cómo va a ser el cuerpo?
 
-Para poder hacer un cuerpo primero tenemos que decidir qué tipo de cuerpo va a ser, y dónde vamos a poner la chincheta :pushpin: que nos dirá dónde está y nos permitirá moverlo.
+Si queremos construir un cuerpo primero tenemos que saber dos cosas:
 
-Tenemos tres tipos de cuerpos: dinámico, cinemático, y estático.
+1. Qué tipo de cuerpo quiero? Se va a **mover**? Podré **empujarlo**?
+2. Dónde voy a ponerle la **chincheta**? :pushpin:
+
+La chincheta es importante porque nos servirá de GPS _(cuando queramos saber dónde está nuestro monstruo de Frankenstein, nos dirán dónde está la chincheta)_. Además, construiremos al monstruo alrededor de la chincheta, y si en algún momento queremos moverlo a propósito, lo moveremos _agarrándolo_ por la chincheta.
+> La chincheta tiene el poder! :pushpin::muscle:
+
+En cuanto a los tipos de cuerpo, tenemos tres para elegir. De más quieto a menos: _estático_, _cinemático_ y _dinámico_.
 
 ##### 1. Dinámico: :runner::point_left: 
 Los cuerpos dinámicos (`BodyType.DynamicBody`) se pueden mover, y otros cuerpos pueden empujarlos. Aquí entran pelotas, personas, mamuts, bicicletas, ... casi todo, en realidad.
 
 ##### 2. Cinemático: :runner::dash:
-Los cuerpos cinemáticos (`BodyType.KinematicBody`) se pueden mover, pero no les puede empujar nadie. Aquí entran las plataformas que se mueven y cosas así. Cualquier parte del escenario que se mueva probablemente será cinemática.
+Los cuerpos cinemáticos (`BodyType.KinematicBody`) se pueden mover, pero no les puede empujar nadie.
+> Son todopoderosos!! :muscle:
+
+Aquí entran las plataformas que se mueven y otras cosas así. Cualquier parte del escenario que se mueva probablemente será cinemática.
 
 ##### 3. Estático: :bamboo: 
-Los cuerpos estáticos son todo lo que no se puede mover: el escenario y tal. Todos los cuerpos serán estáticos si no decimos nada, así que para los otros dos tipos de cuerpos hay que avisar.
+Los cuerpos estáticos son todo lo que no se puede mover: el **escenario**, vaya. 
+> Todos los cuerpos serán estáticos si no decimos nada, así que para los otros dos tipos de cuerpos hay que avisar.
 
-----
 
-Para pedir todas estas cosas (el tipo y la posición de la chincheta), hay que crear lo que ellos llaman la _definición del cuerpo_ (`BodyDef`). 
-> Nos lo podemos tomar como la carta de solicitud que hay que enviar al ministerio de asuntos Frankenstein para que nos dejen hacer el cuerpo.
+Como dejar que todo el mundo haga monstruos de Frankenstein sería peligroso, las chinchetas las guarda el gobierno, y habrá que pedirlas enviando una carta de solicitud al ministro **feo** de _asuntos Frankensteiniosos_.
+
+En la solicitud (`BodyDef`), apuntaremos dónde queremos hacer el monstruo, y de qué tipo va a ser.
 
 Veamos cómo se pide:
 ```java
@@ -103,16 +119,16 @@ Veamos cómo se pide:
 BodyDef solicitud;
 /** en el constructor de la pantalla **/
 solicitud = new BodyDef(); //empiezo la carta al señor ministro feo
-solicitud.type = BodyType.DynamicBody; //aviso a las autoridades de que quiero que se mueva
+solicitud.type = BodyType.DynamicBody; //aviso a las autoridades de que querré que el monstruo se mueva
 solicitud.position.set(1,2); //apunto en la carta dónde voy a querer poner la chincheta
 ```
 
 Y una vez tenemos la solicitud preparada, la enviamos al ministerio y nos dan el permiso para hacer el cuerpo:
 ```java
-//crea un cuerpo que voy a llamar frankie, acorde con la solicitud que he escrito:
+//esto crea un cuerpo que voy a llamar frankie, acorde con la solicitud que he escrito:
 frankie = mundo.createBody(solicitud);
 ```
-> Nota: Sí, hay que declararlo antes arriba. Lo dejo para vosotros. :stuck_out_tongue: 
+> Nota: Sí, hay que declararlo antes arriba, con las variables: `Body frankie;`
 
 #### Qué moldes voy a necesitar?
 Ahora que ya tenemos el cuerpo registrado en la oficina de patentes :joy:, vamos a elegir unos cuantos moldes (`Shape`) para poder recortar de la masa las formas que nos apetezcan.
