@@ -140,7 +140,7 @@ Ahora ya podemos empezar a construir :smile:
 Ahora que ya tenemos el cuerpo registrado en la oficina de patentes :joy:, y la chincheta en su sitio, vamos a elegir unos cuantos moldes (`Shape`) para poder recortar de la masa las formas que nos apetezcan. 
 > Será como hacer galletas. Galletas de Frankenstein. :scream:
 
-##### Círculos
+##### Círculos :8ball:
 Un círculo es un molde para hacer una pelota. Qué listo soy. :grin: :joy:
 
 Los círculos se hacen así:
@@ -157,7 +157,7 @@ molde_redondo.setRadius(0.3f); //elijo la medida del molde redondo.
 Esto de las medidas es **importante**, porque no es lo mismo ver caer una bola de hierro de 300 metros desde 10.000 metros de altitud que ver caer una bola de hierro de 30 centímetros desde 10 metros de altitud.
 > Con la misma gravedad, si miramos un paisaje mucho más grande, parecerá que todo se mueve más lento, porque las cosas acceleran igual de rápido, pero tienen más cacho a recorrer.
 
-##### Cajas
+##### Cajas :package: 
 Para hacer cajas usaremos un molde que hace polígonos (`PolygonShape`), pidiéndole que haga un rectángulo.
 
 Aquí va:
@@ -182,7 +182,7 @@ Ah, pero, qué pasa si yo quiero un recinto cerrado? Qué pasa si quiero estar *
 
 Entonces, amigo mío, necesitas una cadena. 
 
-##### Cadenas
+##### Cadenas :wavy_dash:
 Las cadenas (`ChainShape`) son una serie de línias enganchadas entre ellas. Sirven para hacer recipientes, y todo lo que sea que quieras hacer que no esté relleno por ningún lado.
 
 Si queremos hacer un recinto cerrado, haremos la cadena y le peidremos que haga un bucle, así:
