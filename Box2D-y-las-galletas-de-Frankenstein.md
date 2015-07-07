@@ -314,6 +314,12 @@ molde_caja.dispose();
 * Los boludos y dibujar a frankie. `.userData`
 * Destruyamos monstruos.
 
+Lugares donde puede que las encontréis mientras tanto:
+[Mi ejemplo de Box2D en libGDX](https://github.com/Rusca8/Box2D-Balls-Test-Things)
+[La wiki de libGDX sobre Box2D](https://github.com/libgdx/libgdx/wiki/Box2d)
+[El lugar donde yo entendí cómo destruir cuerpos, creo.](http://gamedev.stackexchange.com/questions/27113/what-is-the-proper-way-to-remove-a-box2d-body-from-the-world-in-libgdx)
+
+
 ---
 
 ### Extra, extra... el mundo ya no es lo que era.
