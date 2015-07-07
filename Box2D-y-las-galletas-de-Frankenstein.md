@@ -281,9 +281,9 @@ molde_caja.dispose();
 > :speech_balloon: Chachi, tío. Ahora los guardo. :+1:
 
 ### Cosas que creo que faltan por añadir:
-La abuela chismosa que todo lo sabe. `Box2DDebugRenderer`
-Los boludos y dibujar a frankie. `.userData`
-Destruyamos monstruos.
+* La abuela chismosa que todo lo sabe. `Box2DDebugRenderer`
+* Los boludos y dibujar a frankie. `.userData`
+* Destruyamos monstruos.
 
 ---
 
