@@ -299,7 +299,7 @@ miMundoAvanza(delta); //este delta es el que llega desde el "render()"
 
 Esto nos servirá para no tener un montón de cosas escritas en el render. Estamos sacando información a fuera para que sea fácil de leer, eso es todo.
 
-Entonces, miMundoAvanza será lo siguiente:
+Entonces, `miMundoAvanza()` será lo siguiente _(keep calm, os lo explico detallado abajo)_:
 ```java
 /**en declaración de variables**/
 float acumulador;
