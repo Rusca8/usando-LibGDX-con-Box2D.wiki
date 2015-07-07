@@ -7,6 +7,7 @@ Si me apetece igual algún día escribo sobre cómo usar esto, pero de momento m
 
 Vamos a por Box2D:
 [Box2D y las galletas de Frankenstein](https://github.com/Rusca8/usando-LibGDX-con-Box2D/wiki/Box2D-y-las-galletas-de-Frankenstein)
+
 ---
 
 Un buen lugar donde aprender LibGDX si no sabéis todavía:
