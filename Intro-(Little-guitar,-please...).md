@@ -12,4 +12,5 @@ Vamos a por Box2D:
 ---
 
 Un buen lugar donde aprender LibGDX si no sabéis todavía:
+
 [EddieVanHalen98 - How to make a 2D Game](https://www.youtube.com/playlist?list=PLaNw_AbDFccHbzuObI4xHHp6WtiN2cRQv)
