@@ -244,3 +244,82 @@ receta.density = 0.5f; //apunto cuánto tiene que pesar
 receta.friction = 0.4f; //apunto cuánto tiene que resbalar (rozar, en realidad)
 receta.restitution = 0.6f; //apunto cuánto tiene que rebotar
 ```
+
+Y cuando tengamos la receta preparada, la mandamos a cocinar así:
+```java
+galleta_1 = frankie.createFixture(receta);
+```
+Y esto ya engancha la galleta en el cuerpo de frankie. Porque no, no se las va a comer, el monstruo va a estar hecho de galletas.
+> ... :confused: Yo qué sé. :joy: Podéis considerarlos _cachos_ en lugar de _galletas_ si eso os convence más. Yo las llamo galletas porque me apetece.
+
+Aquí, si queremos añadir más cachos a frankie podemos seguir cocinando:
+```java
+receta.shape = molde_caja; //cambio el molde de la receta
+galleta_2 = frankie.createFixture(receta); //añado un cacho cuadrado a frankie
+//y puedo añadir cachos hechos con recetas distintas, que pesen distinto y tal. Lo que te apetezca.
+galleta_3 = frankie.createFixture(receta_2); //habría que escribir la receta_2 antes, evidentemente.
+```
+
+#### Recapitulacionaciones y detalles
+
+Y ya está. Ya hemos creado nuestro monstruo de Frankenstein hecho con cachos de galletas. 
+
+Hemos visto que escribiendo una sola receta (`FixtureDef`) podemos cocinar tantas galletas como queramos (`Fixture`), e incluso podemos cambiar el molde (`.shape`) y aprovechar el resto de la receta, para hacer galletas con formas distintas pero con las mismas propiedades.
+
+Del mismo modo, podemos aprovechar la solicitud (`BodyDef`) que hemos escrito para frankie y enviarla más veces para hacer más cuerpos (`Body`) en el mismo sitio y del mismo tipo. O podemos cambiar la posición de la chincheta (`.position.set(x,y)`) :pushpin:, para hacer cuerpos del mismo tipo en sitios distintos.
+
+Y luego, la otra cosa que me gusta de haberlo contado todo así, es que pensando en galletas es evidente que uno no puede aprovechar una galleta para ponerla en dos cuerpos. Aprovechar una receta o una solicitud y enviarla dos veces tiene sentido, pero poner la misma galleta en dos cuerpos no. Las cosas no están en dos sitios a la vez. 
+> En realidad el programa te deja, pero luego cuando intentas borrar cuerpos o galletas o lo que sea, empiezan a pasar cosas paranormales. Lo digo por experiencia... :speak_no_evil:
+
+Así que eso... **NO APROVECHÉIS LAS GALLETAS**.
+
+Ah, una cosa más. Al cocinero le gusta tener la cocina limpia, y le molesta mogollón tener por ahí tirados moldes que no va a usar, así que cuando sepas que puede olvidarse de ellos tienes que avisarle:
+```java
+molde_redondo.dispose();
+molde_caja.dispose();
+```
+> :speech_balloon: Chachi, tío. Ahora los guardo. :+1:
+
+### Cosas que creo que faltan por añadir:
+La abuela chismosa que todo lo sabe. `Box2DDebugRenderer`
+Los boludos y dibujar a frankie. `.userData`
+Destruyamos monstruos.
+
+---
+
+### Extra, extra... el mundo ya no es lo que era.
+Cuando hablaba de hacer avanzar al mundo he dejado una cosa colgada. Un método _"avanzado"_ para que el avance del mundo en tu juego se parezca al de la vida real. Funciona así:
+
+En la parte del render donde teníamos `world.step()`, vamos a crear un método inventado que voy a llamar `miMundoAvanza()`, a quien enviaremos la variable `delta`.
+> `delta` es un número que se calcula solo, y que dice _cuántos segundos han pasado desde el último fotograma_, para que sepas cómo de rápido está corriendo la aplicación.
+
+```java
+miMundoAvanza(delta); //este delta es el que llega desde el "render()"
+```
+
+Esto nos servirá para no tener un montón de cosas escritas en el render. Estamos sacando información a fuera para que sea fácil de leer, eso es todo.
+
+Entonces, miMundoAvanza será lo siguiente:
+```java
+/**en declaración de variables**/
+float acumulador;
+/**fuera de todo (aunque en Pantalla.java)**/
+private void miMundoAvanza(float delta){
+    float tiempo_fotograma = Math.min(delta,0.25f);
+    acumulador += tiempo_fotograma;
+    while(acumulador>=1/45f){
+        mundo.step(1/45,6,2);
+        acumulador -= 1/45f;
+    }
+}
+```
+
+La variable tiempo_fotograma será la que decida cuánto rato queremos simular, así que la primera línia,
+```java
+float tiempo_fotograma = Math.min(delta,0.25f);
+```
+lo que hace es evitar que simulemos siglos si hemos tardado siglos en cargar el fotograma (como máximo, simularemos 0.25 segundos. Si corre en un móvil rápido serán menos, tenemos 0.25 de tope por si acaso).
+
+Luego, el bucle `while` lo que hace es separar tiempo_fotograma en cachos de 1/45 segundos, para simularlos de uno en uno: Mientras hayamos acumulado más de 1/45, simula 1/45 y quita 1/45 de lo que teníamos acumulado. Cuando ya queda menos de 1/45, pasamos al siguiente fotograma.
+
+Esto es mejor que lo que hacíamos antes, porque antes sólo simulábamos 1/45 en cada fotograma, y si los fotogramas duraban más de 1/45, el juego iba lento (no avanzaba suficiente en cada fotograma).
