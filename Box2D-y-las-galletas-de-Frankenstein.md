@@ -294,6 +294,7 @@ En la parte del render donde teníamos `world.step()`, vamos a crear un método 
 > `delta` es un número que se calcula solo, y que dice _cuántos segundos han pasado desde el último fotograma_, para que sepas cómo de rápido está corriendo la aplicación.
 
 ```java
+/** en el Render() **/
 miMundoAvanza(delta); //este delta es el que llega desde el "render()"
 ```
 
