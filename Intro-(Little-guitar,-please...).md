@@ -5,4 +5,9 @@ Si me apetece igual algún día escribo sobre cómo usar esto, pero de momento m
 
 *Soy nuevo en GitHub, así que no sé mucho cómo va, pero si alguien ve esto y no sabe estas cosas que asumo y quiere preguntarlas, miraré de sacar un rato y explicarlas.* :blush:
 
-Vamos a por Box2D
+Vamos a por Box2D:
+[Box2D y las galletas de Frankenstein](https://github.com/Rusca8/usando-LibGDX-con-Box2D/wiki/Box2D-y-las-galletas-de-Frankenstein)
+---
+
+Un buen lugar donde aprender LibGDX si no sabéis todavía:
+[EddieVanHalen98 - How to make a 2D Game](https://www.youtube.com/playlist?list=PLaNw_AbDFccHbzuObI4xHHp6WtiN2cRQv)
